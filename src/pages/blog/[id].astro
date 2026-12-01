@@ -1,0 +1,66 @@
+---
+// -----------------------------------------------------------------------------
+// Dynamic blog article route
+// -----------------------------------------------------------------------------
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LikeButton from '../../components/LikeButton.jsx';
+import { site } from '../../data/site.js';
+import { withBase } from '../../utils/paths.js';
+
+// Generate one static route for every article in the blog collection.
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+// Resolve the current article and prepare its Markdown body for rendering.
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(post.data.pubDate);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <!-- Article header and metadata -->
+  <article class="mx-auto max-w-3xl">
+    <a href={withBase('blog/')} class="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-accent">
+      <span aria-hidden="true">←</span> Back to all articles
+    </a>
+
+    <header class="mb-10 mt-10 border-b border-border pb-8">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+        <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+        <span aria-hidden="true">·</span>
+        <span>By {site.displayName}</span>
+      </div>
+      <h1 class="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-tight">
+        {post.data.title}
+      </h1>
+      <p class="mt-5 text-lg leading-8 text-muted">{post.data.description}</p>
+
+      <!-- Article topics -->
+      <div class="mt-6 flex flex-wrap gap-2">
+        {post.data.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
+      </div>
+    </header>
+
+    <!-- Markdown article body -->
+    <div class="article-content">
+      <Content />
+    </div>
+
+    <!-- Lightweight interactive feedback island -->
+    <div class="mt-12 border-t border-border pt-8">
+      <p class="mb-4 text-sm text-muted">Enjoyed this article? Leave a like.</p>
+      <LikeButton client:visible />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+// -----------------------------------------------------------------------------
+// Header content and base-aware navigation
+// -----------------------------------------------------------------------------
+import { site } from '../data/site.js';
+import { withBase } from '../utils/paths.js';
+
+const navigation = [
+  { label: 'Home', href: withBase('') },
+  { label: 'About', href: withBase('about/') },
+  { label: 'Blog', href: withBase('blog/') },
+];
+---
+
+<!-- Site-wide navigation -->
+<header class="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-xl">
+  <nav class="container-shell flex min-h-18 items-center justify-between gap-5" aria-label="Main navigation">
+    <!-- Personal brand -->
+    <a href={withBase('')} class="group inline-flex items-center gap-3" aria-label={`${site.displayName} home`}>
+      <span class="flex size-10 items-center justify-center rounded-xl bg-accent text-lg font-bold text-white shadow-sm transition-transform group-hover:-rotate-6">
+        p.
+      </span>
+      <span class="leading-tight">
+        <span class="block text-sm font-bold tracking-tight text-foreground">{site.brand}</span>
+        <span class="block text-[11px] text-muted">{site.displayName}</span>
+      </span>
+    </a>
+
+    <!-- Primary navigation and theme control -->
+    <div class="flex items-center gap-1 sm:gap-2">
+      {navigation.map((item) => (
+        <a
+          href={item.href}
+          class="rounded-full px-3 py-2 text-sm font-medium text-muted transition hover:bg-surface-muted hover:text-foreground sm:px-4"
+        >
+          {item.label}
+        </a>
+      ))}
+      <button
+        type="button"
+        data-theme-toggle
+        class="ml-1 inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-lg text-foreground transition hover:border-accent hover:text-accent"
+        aria-label="Toggle color theme"
+        aria-pressed="false"
+        title="Toggle color theme"
+      >
+        ☾
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Keep the theme toggle accessible and persist the visitor's preference.
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const rootElement = document.documentElement;
+
+  function syncThemeControl() {
+    const isDark = rootElement.dataset.theme === 'dark';
+
+    if (themeToggle) {
+      themeToggle.textContent = isDark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+  }
+
+  syncThemeControl();
+
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = rootElement.dataset.theme === 'dark' ? 'light' : 'dark';
+
+    rootElement.dataset.theme = nextTheme;
+    localStorage.setItem('theme', nextTheme);
+    syncThemeControl();
+  });
+</script>

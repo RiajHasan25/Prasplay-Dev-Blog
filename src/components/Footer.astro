@@ -1,0 +1,15 @@
+---
+// -----------------------------------------------------------------------------
+// Footer content
+// -----------------------------------------------------------------------------
+const { name, brand } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<!-- Consistent footer shared by every page -->
+<footer class="border-t border-border">
+  <div class="container-shell flex flex-col gap-2 py-7 text-center text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:text-left">
+    <p>© {currentYear} {name}. All rights reserved.</p>
+    <p><span class="font-semibold text-foreground">{brand}</span> · Designed and built with Astro.</p>
+  </div>
+</footer>

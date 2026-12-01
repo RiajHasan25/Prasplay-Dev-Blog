@@ -1,0 +1,17 @@
+---
+// -----------------------------------------------------------------------------
+// Custom not-found page
+// -----------------------------------------------------------------------------
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths.js';
+---
+
+<BaseLayout title="Page not found" description="The page you requested could not be found.">
+  <!-- Friendly recovery path for unknown URLs -->
+  <section class="mx-auto flex min-h-[50vh] max-w-xl flex-col items-center justify-center text-center">
+    <p class="eyebrow">404 · Not found</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-foreground">This page isn’t here.</h1>
+    <p class="mt-4 leading-7 text-muted">The link may be outdated, or the page may have moved.</p>
+    <a href={withBase('')} class="button-primary mt-8">Back to home <span aria-hidden="true">→</span></a>
+  </section>
+</BaseLayout>
