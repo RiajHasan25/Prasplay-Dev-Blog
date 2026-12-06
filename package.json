@@ -22,5 +22,5 @@
     "@tailwindcss/vite": "^4.3.0",
     "tailwindcss": "^4.3.0"
   },
-  "description": "Riaj Hasan's personal portfolio and blog, built with Astro and Tailwind CSS v4"
+  "description": "Riaj Hasan's personal portfolio and blog, built with Astro, React and Tailwind CSS v4"
 }
